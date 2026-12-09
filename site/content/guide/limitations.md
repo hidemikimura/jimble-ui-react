@@ -50,7 +50,7 @@ Shadow DOM とフォーム関連カスタム要素を使わないので、元の
 ## 仕組み上の制約
 
 - **新しいブラウザの機能が必要。** Popover API、`<dialog>`、CSS Anchor Positioning を使います。メニュー・セレクト・コンボボックス・日付・色の一覧・ポップオーバー・ツールチップの位置は CSS Anchor Positioning で決まり、Chrome / Edge 125 以降、Firefox 147 以降、Safari 26 以降で動きます（[オーバーレイの仕組み](../overlays/)）。
-- **`'use client'` は付いていません。** 部品はフック（`useState` など）とブラウザの API を使います。Next.js の App Router などの React Server Components では、jimble-ui-react の部品を使うファイルに `'use client'` を書き、クライアントの部品の中で使ってください。
+- **React Server Components**: 部品の入口（`@hidemikimura/jimble-ui-react` と `/code-editor`）には `'use client'` が付いているので、Next.js の App Router のサーバーの部品からも、そのまま置けます。ただし、`onClick` などの関数の props はサーバーの部品からは渡せないので、操作を持つ画面は、自分のクライアントの部品（`'use client'`）の中で組み立ててください。`setLocale`・`toast()` などの関数も、クライアントで呼びます。アイコン（`/icons`）と辞書（`/locales/*`）はただのデータで、どちらでも使えます。
 - **CSS は 1 つにまとまっています。** `styles.css` はすべての部品の CSS を含みます。部品ごとに CSS を分けて読み込むことはできません（JavaScript は、使わない部品がツリーシェイクされます）。
 - **辞書の状態は、ページに 1 つ。** `setLocale` / `setMessages` は、ページ全体の部品に効きます。部品ごと・画面の一部だけ別の言語にはできません（[言語の切り替え](../i18n/)）。
 - **Safari / Firefox（macOS）の既定では、Tab がボタンやリンクに止まらない。** これはブラウザとシステムの設定で、jimble-ui-react の挙動ではありません。フォームの入力欄には Tab で移動できます。

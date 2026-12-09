@@ -123,13 +123,14 @@ npm run dev:site   # ドキュメントサイト（site/）を起動。http://lo
 npm run build:site # site/dist/ を作る（GitHub Pages へは .github/workflows/pages.yml が master への push でデプロイ）
 npm run gen:skill  # skills/jimble-ui-react/ を作り直す（部品の props・ドキュメントの例・Do / Don't から生成）
 npm run gen:check  # 生成物（アイコン・CSS の変数・skill）が最新か確かめる
+npm run check-package && npm run pack-smoke  # 配布物の検査（publint・型の解決・npm pack したものを使ってみる）
 ```
 
 ドキュメントの書き方は [site/README.md](site/README.md) にあります。GitHub Pages を初めて使うときは、リポジトリの Settings → Pages の Source を「GitHub Actions」にします。
 
 テーマ（CSS 変数）を画面で確かめながら作るには、[theme-lab](theme-lab/README.md) を使います。
 
-移植の約束は [docs/porting.md](docs/porting.md) にあります。
+移植の約束は [docs/porting.md](docs/porting.md)、リリースの手順は [docs/release.md](docs/release.md) にあります。
 
 ## ライセンス
 

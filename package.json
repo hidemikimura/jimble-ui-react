@@ -4,6 +4,14 @@
   "description": "管理画面向け UI コンポーネントライブラリ jimble-ui の React 版（React 19 + Tailwind CSS v4）",
   "license": "MIT",
   "author": "hidemikimura",
+  "homepage": "https://hidemikimura.github.io/jimble-ui-react/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hidemikimura/jimble-ui-react.git"
+  },
+  "bugs": {
+    "url": "https://github.com/hidemikimura/jimble-ui-react/issues"
+  },
   "type": "module",
   "engines": {
     "node": ">=22"
@@ -47,7 +55,7 @@
     "gen": "node scripts/gen-icons.mjs && node scripts/gen-runtime-vars.mjs",
     "gen:check": "node scripts/gen-icons.mjs --check && node scripts/gen-runtime-vars.mjs --check && node scripts/gen-skill.ts --check",
     "dev": "vite --config playground/vite.config.ts",
-    "build": "npm run gen && vite build && tsc -p tsconfig.build.json",
+    "build": "npm run gen && vite build && tsc -p tsconfig.build.json && node scripts/fix-dts-extensions.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -57,7 +65,10 @@
     "lab:tidy": "node theme-lab/scripts/tidy-theme.ts",
     "dev:site": "vite --config site/vite.config.ts",
     "build:site": "vite build --config site/vite.config.ts",
-    "gen:skill": "node scripts/gen-skill.ts"
+    "gen:skill": "node scripts/gen-skill.ts",
+    "check-package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./styles.css ./tokens.css ./density.css",
+    "pack-smoke": "node scripts/pack-smoke.ts",
+    "prepublishOnly": "npm run gen:check && npm run typecheck && npm test && npm run build && npm run check-package"
   },
   "peerDependencies": {
     "react": ">=19",
@@ -65,11 +76,18 @@
   },
   "keywords": [
     "react",
-    "tailwindcss",
+    "react19",
     "ui",
-    "admin"
+    "components",
+    "admin",
+    "dashboard",
+    "tailwindcss",
+    "accessibility",
+    "a11y",
+    "japanese"
   ],
   "devDependencies": {
+    "@arethetypeswrong/cli": "^0.18.5",
     "@tailwindcss/postcss": "^4.3.5",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
@@ -85,6 +103,7 @@
     "jsdom": "^31.0.1",
     "markdown-it": "^15.0.3",
     "postcss": "^8.5.34",
+    "publint": "^0.3.25",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "shiki": "^4.6.1",
@@ -104,5 +123,9 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.2",
     "@lezer/highlight": "^1.2.5"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
   }
 }

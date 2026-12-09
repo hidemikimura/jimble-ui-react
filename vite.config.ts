@@ -6,6 +6,7 @@ import react from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
 const root = import.meta.dirname
+const CLIENT_ENTRIES = new Set(['index', 'code-editor'])
 
 /** 配布用の素の CSS（トークン・密度・テーマ）をそのまま dist にコピーする */
 function copyStaticCss(): Plugin {
@@ -42,15 +43,15 @@ export default defineConfig({
     sourcemap: true,
     rollupOptions: {
       external: [
-        'react',
-        'react-dom',
-        'react/jsx-runtime',
-        'react-dom/client',
+        /^react(-dom)?(\/|$)/,
         /^@codemirror\//,
         /^@lezer\//,
       ],
       output: {
         preserveModules: false,
+        // React Server Components（Next.js の App Router など）で、そのまま import できるように、
+        // 部品の入口に "use client" を付ける。アイコン・辞書はデータなので付けない（サーバーでも値として使える）
+        banner: (chunk) => (chunk.isEntry && CLIENT_ENTRIES.has(chunk.name) ? "'use client';" : ''),
         assetFileNames: (info) => (info.names?.[0]?.endsWith('.css') ? 'styles.css' : 'assets/[name][extname]'),
       },
     },

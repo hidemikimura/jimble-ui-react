@@ -1,0 +1,30 @@
+name: CI
+on:
+  push: { branches: [master] }
+  pull_request:
+permissions: { contents: read }
+
+# 同じ PR に続けて push したら、古い実行は止める（master は止めない）
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version-file: .nvmrc, cache: npm }
+      - run: npm ci
+      # 生成物（アイコン・CSS の変数・skill）が、ソースと食い違っていないこと
+      - run: npm run gen:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      # publint + are-the-types-wrong
+      - run: npm run check-package
+      # npm pack したものを空のプロジェクトに入れて、サーバー描画・Vite のビルド・型を確かめる
+      - run: npm run pack-smoke
+      - run: npm run build:site

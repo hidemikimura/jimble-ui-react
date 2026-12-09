@@ -1,0 +1,66 @@
+name: Release
+
+# master に入った変更から、release-please が「リリース PR」を作る（バージョンと CHANGELOG の更新）。
+# リリース PR をマージすると、タグと GitHub Release が作られ、続けて npm へ公開する。手順は docs/release.md。
+on:
+  push:
+    branches: [master]
+  # 公開のジョブだけが止まった・失敗したときに、タグを指定して公開をやり直す。
+  # 「失敗したジョブの再実行」では、release-please が「リリースは作成済み」と判断して publish が飛ばされる。
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: '公開するタグ（例: v0.2.0）。npm にまだ無いバージョンだけ公開できる'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  release-please:
+    if: ${{ github.event_name == 'push' }}
+    runs-on: ubuntu-latest
+    outputs:
+      release_created: ${{ steps.rp.outputs.release_created }}
+      tag_name: ${{ steps.rp.outputs.tag_name }}
+    steps:
+      - uses: googleapis/release-please-action@v5
+        id: rp
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
+
+  publish:
+    needs: release-please
+    # release-please のジョブが飛ばされる手動実行でも走るよう、always() を付ける
+    if: ${{ always() && (needs.release-please.outputs.release_created == 'true' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write # npm の Trusted Publishing（OIDC）と provenance に必要
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # 手動実行のときは、指定したタグのソースを公開する
+          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.sha }}
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc # Node 24 の npm は Trusted Publishing（npm 11.5.1 以上）に対応
+          registry-url: https://registry.npmjs.org
+          cache: npm
+      - run: npm ci
+      # 公開前の検証（CI と同じ内容）
+      - run: npm run gen:check
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: npm run check-package
+      - run: npm run pack-smoke
+      # 認証は npm の Trusted Publishing（OIDC）を優先して使う。
+      # パッケージがまだ npm に無いうちは Trusted Publishing を設定できないので、初回だけ NPM_TOKEN で公開する（docs/release.md）。
+      # 検証は上で済ませたので、prepublishOnly は飛ばす（--ignore-scripts）。
+      - run: npm publish --provenance --access public --ignore-scripts
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
