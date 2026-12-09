@@ -50,7 +50,10 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "coverage": "vitest run --coverage"
+    "coverage": "vitest run --coverage",
+    "lab": "vite --config theme-lab/vite.config.ts",
+    "lab:build": "vite build --config theme-lab/vite.config.ts",
+    "lab:tidy": "node theme-lab/scripts/tidy-theme.ts"
   },
   "peerDependencies": {
     "react": ">=19",

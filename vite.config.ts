@@ -55,11 +55,19 @@ export default defineConfig({
       },
     },
   },
+  // theme-lab の試験が、ビルド済みの dist ではなく src を読むように（theme-lab/vite.config.ts と同じ）
+  resolve: {
+    alias: [
+      { find: /^@hidemikimura\/jimble-ui-react$/, replacement: resolve(root, 'src/index.ts') },
+      { find: /^@hidemikimura\/jimble-ui-react\/icons$/, replacement: resolve(root, 'src/icons/index.ts') },
+      { find: /^@hidemikimura\/jimble-ui-react\/code-editor$/, replacement: resolve(root, 'src/components/code-editor/index.ts') },
+    ],
+  },
   test: {
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./vitest.setup.ts'],
-    include: ['src/**/*.test.{ts,tsx}', 'tests/**/*.test.{ts,tsx}'],
+    include: ['src/**/*.test.{ts,tsx}', 'tests/**/*.test.{ts,tsx}', 'theme-lab/src/**/*.test.{ts,tsx}'],
     css: false,
     coverage: {
       include: ['src/**/*.{ts,tsx}'],

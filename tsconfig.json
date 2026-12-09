@@ -12,9 +12,15 @@
     "noFallthroughCasesInSwitch": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
     "skipLibCheck": true,
     "resolveJsonModule": true,
+    "paths": {
+      "@hidemikimura/jimble-ui-react": ["./src/index.ts"],
+      "@hidemikimura/jimble-ui-react/icons": ["./src/icons/index.ts"],
+      "@hidemikimura/jimble-ui-react/code-editor": ["./src/components/code-editor/index.ts"]
+    },
     "types": ["node", "vite/client", "vitest/globals", "@testing-library/jest-dom"]
   },
-  "include": ["src", "playground", "scripts", "vite.config.ts", "vitest.setup.ts"]
+  "include": ["src", "playground", "scripts", "theme-lab", "vite.config.ts", "vitest.setup.ts"]
 }

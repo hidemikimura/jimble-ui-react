@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>jimble-ui テーマ</title>
+    <script>
+      // 表示のモードを、描画の前に戻す（ライトで一瞬描かれてから切り替わらないように。src/scheme.ts と同じキー）
+      try {
+        document.documentElement.style.colorScheme = localStorage.getItem('lab-color-scheme') || 'light dark'
+      } catch {
+        document.documentElement.style.colorScheme = 'light dark'
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -470,3 +470,25 @@ describe('Select: accessibility (axe)', () => {
     expect(await axe(b.container)).toHaveNoViolations()
   })
 })
+
+describe('Select: empty option values', () => {
+  it('does not warn for an explicit value="" (a "none" choice), but warns when value cannot be derived', () => {
+    const spy = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    render(
+      <Select aria-label="出発点" defaultValue="">
+        <Option value="">使わない</Option>
+        <Option value="a">A</Option>
+      </Select>,
+    )
+    expect(spy).not.toHaveBeenCalled()
+    render(
+      <Select aria-label="別">
+        <Option>
+          <b>太字</b>
+        </Option>
+      </Select>,
+    )
+    expect(spy).toHaveBeenCalledWith(expect.stringContaining('値が空です'))
+    spy.mockRestore()
+  })
+})

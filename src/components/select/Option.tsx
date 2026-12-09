@@ -35,7 +35,8 @@ export function Option(props: OptionProps) {
     warn('Option', 'Option は Select の中で使ってください。')
     return null
   }
-  if (value === '') warn('Option', '値が空です。value を指定してください（children が文字列でないときは必須）。')
+  // value="" と明示したもの（「使わない」などの選択肢）は正当。省略して children からも決まらないときだけ知らせる
+  if (value === '' && _value === undefined) warn('Option', '値が空です。value を指定してください（children が文字列でないときは必須）。')
   const selected = ctx.value !== '' && ctx.value === value
   return (
     <div

@@ -115,7 +115,10 @@ npm run dev        # 遊び場（playground/）を起動。http://localhost:5183
 npm test           # 単体テスト（Vitest + Testing Library + axe）と CSS の約束の検査
 npm run typecheck
 npm run build      # dist/ を作る
+npm run lab        # テーマを作るサンプルサイト（theme-lab/）を起動。http://localhost:5199
 ```
+
+テーマ（CSS 変数）を画面で確かめながら作るには、[theme-lab](theme-lab/README.md) を使います。
 
 移植の約束は [docs/porting.md](docs/porting.md) にあります。
 

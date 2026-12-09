@@ -1,0 +1,18 @@
+/* 部品一覧・コントラストのページだけで使う並べ方（色は jimble-ui の変数。元はインラインの style だったもの） */
+
+/* ボタンの行の、種類の名前の幅 */
+.catalog-variant {
+  width: 5rem;
+}
+/* 「幅いっぱい」のボタンの上限 */
+.catalog-block {
+  max-width: 16rem;
+}
+/* 同じカードの中で、行と行の間をあける */
+.catalog-gap {
+  margin-top: 0.75rem;
+}
+/* コントラスト: まとめのアラートと表 */
+.catalog-contrast-block {
+  margin-top: 1rem;
+}

@@ -1,0 +1,530 @@
+/*
+ * jimble-ui 管理画面のカラーテーマ（デザイナー用）
+ *
+ * このファイルの値を書き換えて保存すると、開いているブラウザに、すぐに反映されます。
+ *   - 色は、#rrggbb・rgb()・oklch() など、CSS の色ならどれでも書けます。
+ *   - `var(--jimble-…)` と書いてある値は、ほかの変数を参照しています(その変数を変えると、一緒に変わります)。
+ *   - 部品の作りを変えなくても、この変数だけで、色・角丸・高さ・フォント・影を変えられます。
+ * ダークモード(jimble-ui 0.12.0 以降): 面・文字・枠などの色は light-dark(ライトの色, ダークの色) で書いてあります。
+ *   ヘッダーの右の選択(OS に従う・ライト・ダーク)で切り替え、それぞれの色を確かめてください。1 つの色だけを書くと、両方のモードで同じ色になります。
+ *   使うページでは、CSS に `:root { color-scheme: light dark; }`(OS に従う)か `color-scheme: dark`(常にダーク)を書きます。
+ * 変更したら、「コントラスト」ページで、文字と背景の組み合わせが基準(WCAG AA)を満たしているか確認してください。
+ * 画面右下の「テーマ調整」からも、色をその場で試せます(こちらは、ブラウザの中だけの試し用。決めた値は、このファイルに書いてください)。
+ */
+:root {
+  /* ---- 主色(primary) ----
+     ボタン・リンク・フォーカスリング・選択状態の色。
+     600 = 主ボタンの背景・リンク・フォーカスリング(白い文字が乗るので、暗めにする。白との比 4.5:1 以上)
+     500 = 主ボタンの hover / 700 = バッジの文字・リンクの hover / 50 = バッジの背景・淡い強調
+  */
+  --jimble-color-primary-50: oklch(96.2% 0.018 272.314);
+  --jimble-color-primary-100: oklch(93% 0.034 272.788);
+  --jimble-color-primary-200: oklch(87% 0.065 274.039);
+  --jimble-color-primary-300: oklch(78.5% 0.115 274.713);
+  --jimble-color-primary-400: oklch(67.3% 0.182 276.935);
+  --jimble-color-primary-500: oklch(58.5% 0.233 277.117);
+  --jimble-color-primary-600: oklch(51.1% 0.262 276.966);
+  --jimble-color-primary-700: oklch(45.7% 0.24 277.023);
+  --jimble-color-primary-800: oklch(39.8% 0.195 277.366);
+  --jimble-color-primary-900: oklch(35.9% 0.144 278.697);
+  --jimble-color-primary-950: oklch(25.7% 0.09 281.288);
+
+  /* ---- ニュートラル(neutral: 文字・枠・背景のグレー) ----
+     900 = 本文の文字 / 500 = 補助の文字・入力欄の枠(背景との比 3:1 以上)/ 300 = 区切り線
+     100 = 沈んだ背景(hover など) / 50 = ページの背景
+  */
+  --jimble-color-neutral-50: oklch(98.5% 0.002 247.839);
+  --jimble-color-neutral-100: oklch(96.7% 0.003 264.542);
+  --jimble-color-neutral-200: oklch(92.8% 0.006 264.531);
+  --jimble-color-neutral-300: oklch(87.2% 0.01 258.338);
+  --jimble-color-neutral-400: oklch(70.7% 0.022 261.325);
+  --jimble-color-neutral-500: oklch(55.1% 0.027 264.364);
+  --jimble-color-neutral-600: oklch(44.6% 0.03 256.802);
+  --jimble-color-neutral-700: oklch(37.3% 0.034 259.733);
+  --jimble-color-neutral-800: oklch(27.8% 0.033 256.848);
+  --jimble-color-neutral-900: oklch(21% 0.034 264.665);
+  --jimble-color-neutral-950: oklch(13% 0.028 261.692);
+
+  /* ---- 成功(success) ----
+     50 = 背景 / 600 = アイコン / 700 = バッジの文字 / 800 = アラートの文字
+  */
+  --jimble-color-success-50: oklch(98.2% 0.018 155.826);
+  --jimble-color-success-100: oklch(96.2% 0.044 156.743);
+  --jimble-color-success-200: oklch(92.5% 0.084 155.995);
+  --jimble-color-success-300: oklch(87.1% 0.15 154.449);
+  --jimble-color-success-400: oklch(79.2% 0.209 151.711);
+  --jimble-color-success-500: oklch(72.3% 0.219 149.579);
+  --jimble-color-success-600: oklch(62.7% 0.194 149.214);
+  --jimble-color-success-700: oklch(52.7% 0.154 150.069);
+  --jimble-color-success-800: oklch(44.8% 0.119 151.328);
+  --jimble-color-success-900: oklch(39.3% 0.095 152.535);
+  --jimble-color-success-950: oklch(26.6% 0.065 152.934);
+
+  /* ---- 警告(warning) ----
+     50 = 背景 / 600 = アイコン / 700 = バッジの文字 / 800 = アラートの文字
+  */
+  --jimble-color-warning-50: oklch(98.7% 0.022 95.277);
+  --jimble-color-warning-100: oklch(96.2% 0.059 95.617);
+  --jimble-color-warning-200: oklch(92.4% 0.12 95.746);
+  --jimble-color-warning-300: oklch(87.9% 0.169 91.605);
+  --jimble-color-warning-400: oklch(82.8% 0.189 84.429);
+  --jimble-color-warning-500: oklch(76.9% 0.188 70.08);
+  --jimble-color-warning-600: oklch(66.6% 0.179 58.318);
+  --jimble-color-warning-700: oklch(55.5% 0.163 48.998);
+  --jimble-color-warning-800: oklch(47.3% 0.137 46.201);
+  --jimble-color-warning-900: oklch(41.4% 0.112 45.904);
+  --jimble-color-warning-950: oklch(27.9% 0.077 45.635);
+
+  /* ---- エラー(danger) ----
+     50 = 背景 / 600 = エラーの枠・アイコン・danger ボタンの背景 / 700 = バッジの文字・danger ボタンの hover / 800 = アラートの文字
+  */
+  --jimble-color-danger-50: oklch(97.1% 0.013 17.38);
+  --jimble-color-danger-100: oklch(93.6% 0.032 17.717);
+  --jimble-color-danger-200: oklch(88.5% 0.062 18.334);
+  --jimble-color-danger-300: oklch(80.8% 0.114 19.571);
+  --jimble-color-danger-400: oklch(70.4% 0.191 22.216);
+  --jimble-color-danger-500: oklch(63.7% 0.237 25.331);
+  --jimble-color-danger-600: oklch(57.7% 0.245 27.325);
+  --jimble-color-danger-700: oklch(50.5% 0.213 27.518);
+  --jimble-color-danger-800: oklch(44.4% 0.177 26.899);
+  --jimble-color-danger-900: oklch(39.6% 0.141 25.723);
+  --jimble-color-danger-950: oklch(25.8% 0.092 26.042);
+
+  /* ---- 情報(info) ----
+     50 = 背景 / 600 = アイコン / 700 = バッジの文字 / 800 = アラートの文字
+  */
+  --jimble-color-info-50: oklch(97.7% 0.013 236.62);
+  --jimble-color-info-100: oklch(95.1% 0.026 236.824);
+  --jimble-color-info-200: oklch(90.1% 0.058 230.902);
+  --jimble-color-info-300: oklch(82.8% 0.111 230.318);
+  --jimble-color-info-400: oklch(74.6% 0.16 232.661);
+  --jimble-color-info-500: oklch(68.5% 0.169 237.323);
+  --jimble-color-info-600: oklch(58.8% 0.158 241.966);
+  --jimble-color-info-700: oklch(50% 0.134 242.749);
+  --jimble-color-info-800: oklch(44.3% 0.11 240.79);
+  --jimble-color-info-900: oklch(39.1% 0.09 240.876);
+  --jimble-color-info-950: oklch(29.3% 0.066 243.157);
+
+  /* ---- 面・文字・枠(意味を持つ色。上の段階への参照) ----
+     surface = カード・入力欄の背景 / surface-muted = ページの背景 / surface-sunken = hover などの沈んだ背景 / surface-raised = 持ち上がった面(カンバンのカード) / surface-overlay = ダイアログ・メニューの背景
+     text = 本文 / text-muted = 補助の文字 / text-placeholder = 入力欄のプレースホルダー / text-on-primary = 主ボタンの文字
+     ring = 区切り線 / ring-control = 入力欄の枠 / ring-focus = フォーカスリング / ring-invalid = エラーの枠
+     light-dark(ライト, ダーク) の 2 つの値を持ちます(上の段階は、両方のモードで同じ)
+  */
+  --jimble-color-surface: light-dark(#ffffff, var(--jimble-color-neutral-900));
+  --jimble-color-surface-muted: light-dark(
+    var(--jimble-color-neutral-50),
+    var(--jimble-color-neutral-950)
+  );
+  --jimble-color-surface-sunken: light-dark(
+    var(--jimble-color-neutral-100),
+    var(--jimble-color-neutral-800)
+  );
+  --jimble-color-item-hover: light-dark(
+    var(--jimble-color-surface-sunken),
+    var(--jimble-color-neutral-700)
+  );
+  --jimble-color-surface-raised: light-dark(
+    #ffffff,
+    color-mix(in oklab, var(--jimble-color-neutral-900), var(--jimble-color-neutral-800))
+  );
+  --jimble-color-surface-overlay: light-dark(#ffffff, var(--jimble-color-neutral-800));
+  --jimble-color-backdrop: light-dark(
+    color-mix(
+      in oklab,
+      var(--jimble-color-neutral-900) var(--jimble-backdrop-opacity, 50%),
+      transparent
+    ),
+    color-mix(
+      in oklab,
+      var(--jimble-color-neutral-950) var(--jimble-backdrop-opacity, 70%),
+      transparent
+    )
+  );
+  --jimble-color-text: light-dark(var(--jimble-color-neutral-900), var(--jimble-color-neutral-100));
+  --jimble-color-text-muted: light-dark(
+    var(--jimble-color-neutral-500),
+    var(--jimble-color-neutral-400)
+  );
+  --jimble-color-text-placeholder: light-dark(
+    var(--jimble-color-neutral-500),
+    var(--jimble-color-neutral-400)
+  );
+  --jimble-color-text-disabled: light-dark(
+    var(--jimble-color-neutral-400),
+    var(--jimble-color-neutral-500)
+  );
+  --jimble-color-text-on-primary: #ffffff;
+  --jimble-color-text-link: light-dark(
+    var(--jimble-color-primary-600),
+    var(--jimble-color-primary-400)
+  );
+  --jimble-color-ring: light-dark(var(--jimble-color-neutral-300), var(--jimble-color-neutral-700));
+  --jimble-color-ring-control: light-dark(
+    var(--jimble-color-neutral-500),
+    var(--jimble-color-neutral-500)
+  );
+  --jimble-color-ring-focus: light-dark(
+    var(--jimble-color-primary-600),
+    var(--jimble-color-primary-400)
+  );
+  --jimble-color-ring-invalid: light-dark(
+    var(--jimble-color-danger-600),
+    var(--jimble-color-danger-500)
+  );
+  --jimble-color-primary: var(--jimble-color-primary-600);
+
+  /* ---- 選択中・状態の色(意味を持つ色。上の段階への参照。jimble-ui 0.12.0 以降) ----
+     surface-accent = 選択中の行・現在のページの背景 / -strong・-stronger = 日付の範囲・その hover
+     text-accent = 選択中の文字・タブ / icon-accent = チェックの印・並べ替えの印
+     surface-inverse = ツールチップの背景 / surface-track = スイッチ(オフ)の溝 / text-secondary = neutral バッジの文字
+     surface-{状態} = アラート・バッジの背景 / text-{状態} = バッジ・エラーの文字 / text-{状態}-strong = アラートの文字 / icon-{状態} = アイコン
+     light-dark(ライト, ダーク) の 2 つの値を持ちます
+  */
+  --jimble-color-surface-accent: light-dark(
+    var(--jimble-color-primary-50),
+    var(--jimble-color-primary-950)
+  );
+  --jimble-color-surface-accent-strong: light-dark(
+    var(--jimble-color-primary-100),
+    var(--jimble-color-primary-900)
+  );
+  --jimble-color-surface-accent-stronger: light-dark(
+    var(--jimble-color-primary-200),
+    var(--jimble-color-primary-800)
+  );
+  --jimble-color-text-accent: light-dark(
+    var(--jimble-color-primary-700),
+    var(--jimble-color-primary-300)
+  );
+  --jimble-color-icon-accent: light-dark(
+    var(--jimble-color-primary-600),
+    var(--jimble-color-primary-400)
+  );
+  --jimble-color-surface-inverse: light-dark(
+    var(--jimble-color-neutral-900),
+    var(--jimble-color-neutral-700)
+  );
+  --jimble-color-surface-track: light-dark(
+    var(--jimble-color-neutral-200),
+    var(--jimble-color-neutral-700)
+  );
+  --jimble-color-text-secondary: light-dark(
+    var(--jimble-color-neutral-700),
+    var(--jimble-color-neutral-300)
+  );
+  --jimble-color-surface-success: light-dark(
+    var(--jimble-color-success-50),
+    var(--jimble-color-success-950)
+  );
+  --jimble-color-text-success: light-dark(
+    var(--jimble-color-success-700),
+    var(--jimble-color-success-300)
+  );
+  --jimble-color-text-success-strong: light-dark(
+    var(--jimble-color-success-800),
+    var(--jimble-color-success-200)
+  );
+  --jimble-color-icon-success: light-dark(
+    var(--jimble-color-success-600),
+    var(--jimble-color-success-400)
+  );
+  --jimble-color-surface-warning: light-dark(
+    var(--jimble-color-warning-50),
+    var(--jimble-color-warning-950)
+  );
+  --jimble-color-text-warning: light-dark(
+    var(--jimble-color-warning-700),
+    var(--jimble-color-warning-300)
+  );
+  --jimble-color-text-warning-strong: light-dark(
+    var(--jimble-color-warning-800),
+    var(--jimble-color-warning-200)
+  );
+  --jimble-color-icon-warning: light-dark(
+    var(--jimble-color-warning-600),
+    var(--jimble-color-warning-400)
+  );
+  --jimble-color-surface-danger: light-dark(
+    var(--jimble-color-danger-50),
+    var(--jimble-color-danger-950)
+  );
+  --jimble-color-text-danger: light-dark(
+    var(--jimble-color-danger-700),
+    var(--jimble-color-danger-300)
+  );
+  --jimble-color-text-danger-strong: light-dark(
+    var(--jimble-color-danger-800),
+    var(--jimble-color-danger-200)
+  );
+  --jimble-color-icon-danger: light-dark(
+    var(--jimble-color-danger-600),
+    var(--jimble-color-danger-400)
+  );
+  --jimble-color-surface-info: light-dark(
+    var(--jimble-color-info-50),
+    var(--jimble-color-info-950)
+  );
+  --jimble-color-text-info: light-dark(var(--jimble-color-info-700), var(--jimble-color-info-300));
+  --jimble-color-text-info-strong: light-dark(
+    var(--jimble-color-info-800),
+    var(--jimble-color-info-200)
+  );
+  --jimble-color-icon-info: light-dark(var(--jimble-color-info-600), var(--jimble-color-info-400));
+
+  /* ---- ヘッダー・サイドバー(jimble-ui 0.6.0 以降) ----
+     ヘッダーとサイドバーだけの色・アイコンの大きさ。上の色を参照しているので、変えなければ全体の色に従います。
+     背景を暗くするときは、文字・アイコン・hover・現在のページ・フォーカスの色も、一緒に変えてください
+     (文字は 4.5:1、アイコンは 3:1 以上)。下の「暗いヘッダーの例」を、コピーして使えます。
+     header-* = ヘッダー / sidebar-bg・sidebar-ring = サイドバーの面(ドロワーも同じ)
+     sidebar-nav-* = サイドバーの項目(text = 文字 / icon-color・icon-size = アイコン / hover-bg = hover の背景
+                     / current-bg・current-text = 現在のページ / ring-focus = フォーカスの輪郭)
+  */
+  --jimble-app-shell-header-bg: var(--jimble-color-surface);
+  --jimble-app-shell-header-text: var(--jimble-color-text);
+  --jimble-app-shell-header-hover-bg: var(--jimble-color-surface-sunken);
+  --jimble-app-shell-header-ring: var(--jimble-color-ring);
+  --jimble-app-shell-sidebar-bg: var(--jimble-color-surface);
+  --jimble-app-shell-sidebar-ring: var(--jimble-color-ring);
+  --jimble-sidebar-nav-text: var(--jimble-color-text);
+  --jimble-sidebar-nav-icon-color: var(--jimble-color-text-muted);
+  --jimble-sidebar-nav-icon-size: 1.25rem;
+  --jimble-sidebar-nav-hover-bg: var(--jimble-color-surface-sunken);
+  --jimble-sidebar-nav-current-bg: var(--jimble-color-surface-accent);
+  --jimble-sidebar-nav-current-text: var(--jimble-color-text-accent);
+  --jimble-sidebar-nav-ring-focus: var(--jimble-color-ring-focus);
+
+  /* 暗いヘッダーの例(ライトでもダークでも、この色。使うときは、上の同じ名前の行を、これに置き換える)
+  --jimble-app-shell-header-bg: #0f172a;
+  --jimble-app-shell-header-text: #f8fafc;
+  --jimble-app-shell-header-hover-bg: #1e293b;
+  --jimble-app-shell-header-ring: #0f172a;
+  --jimble-app-shell-sidebar-bg: #0f172a;
+  --jimble-app-shell-sidebar-ring: #0f172a;
+  --jimble-sidebar-nav-text: #cbd5e1;
+  --jimble-sidebar-nav-icon-color: #94a3b8;
+  --jimble-sidebar-nav-hover-bg: #1e293b;
+  --jimble-sidebar-nav-current-bg: #4338ca;
+  --jimble-sidebar-nav-current-text: #ffffff;
+  --jimble-sidebar-nav-ring-focus: #a5b4fc;
+  */
+
+  /* ---- 枠・区切り線の色(別々に変えられます。jimble-ui 0.8.0 以降) ----
+     ring = 既定の区切り線の色。下の 3 つは、既定で ring と同じ色(変えると、その用途だけ変わります)
+     ring-card = カードの枠(かんばんのカード・列も) / ring-divider = 区切り線(カードの見出しの下、表の行、メニューの区切りなど)
+     ring-button = ボタン(secondary・ページ送り)の枠
+  */
+  --jimble-color-ring-card: var(--jimble-color-ring);
+  --jimble-color-ring-divider: var(--jimble-color-ring);
+  --jimble-color-ring-button: var(--jimble-color-ring);
+
+  /* ---- 文字の太さ(jimble-ui 0.8.0 以降) ----
+     medium = ラベル・サイドバーの項目など / semibold = 見出し・ダイアログのタイトルなど
+     (これまで、これらの太さは、指定しても効いていませんでした)
+  */
+  --jimble-font-weight-normal: 400;
+  --jimble-font-weight-medium: 500;
+  --jimble-font-weight-semibold: 600;
+  --jimble-font-weight-bold: 700;
+
+  /* ---- 部品ごとの見た目(jimble-ui 0.8.0 以降) ----
+     card-shadow / input-shadow / button-shadow = カード・入力欄(テキスト・セレクトなど)・ボタンの影(none で影なし)
+     badge-radius = バッジの角丸 / tooltip-bg・tooltip-text = ツールチップの背景・文字
+     switch-thumb-bg・switch-thumb-ring = スイッチの丸(つまみ)の塗りと縁
+     table-header-bg・table-header-text = 表の見出しの行の背景・文字
+     breadcrumb-justify = パンくずの横の位置(flex-start = 左 / center = 中央 / flex-end = 右)
+     page-header-heading-weight = ページの見出しの文字の太さ
+     sidebar-nav-current-icon-color = サイドバーの、現在のページのアイコンの色
+  */
+  --jimble-card-shadow: var(--jimble-shadow-sm);
+  --jimble-input-shadow: var(--jimble-shadow-sm);
+  --jimble-button-shadow: var(--jimble-shadow-sm);
+  --jimble-pagination-shadow: var(--jimble-button-shadow);
+  --jimble-badge-radius: var(--jimble-radius-md);
+  --jimble-avatar-bg: var(--jimble-color-surface-accent-strong);
+  --jimble-avatar-text: var(--jimble-color-text-accent);
+  --jimble-avatar-radius: var(--jimble-radius-md);
+  --jimble-tag-bg: var(--jimble-color-surface);
+  --jimble-tag-text: var(--jimble-color-text);
+  --jimble-tag-border: var(--jimble-color-ring-control);
+  --jimble-tag-radius: var(--jimble-radius-sm);
+  --jimble-tag-group-gap: calc(var(--jimble-spacing) * 1.5);
+  --jimble-tooltip-bg: var(--jimble-color-surface-inverse);
+  --jimble-tooltip-text: var(--jimble-color-text-on-primary);
+  --jimble-switch-thumb-bg: var(--jimble-color-surface);
+  --jimble-switch-thumb-ring: color-mix(in oklab, var(--jimble-color-text) 12%, transparent);
+  --jimble-progress-track: var(--jimble-color-surface-track);
+  --jimble-tree-indent: 1.25rem;
+  --jimble-command-palette-width: 40rem;
+  --jimble-command-palette-radius: var(--jimble-radius-overlay);
+  --jimble-popover-width: 20rem;
+  --jimble-popover-radius: var(--jimble-radius-overlay);
+  --jimble-popover-padding: calc(var(--jimble-spacing) * 4);
+  --jimble-empty-state-padding: calc(var(--jimble-spacing) * 10);
+  --jimble-table-header-bg: var(--jimble-color-surface-muted);
+  --jimble-table-header-text: var(--jimble-color-text-muted);
+  --jimble-table-row-hover-bg: var(--jimble-color-surface-muted);
+  --jimble-breadcrumb-justify: flex-start;
+  --jimble-page-header-heading-weight: var(--jimble-font-weight-semibold);
+  --jimble-sidebar-nav-current-icon-color: var(--jimble-sidebar-nav-icon-color);
+
+  /* ---- 角丸・高さ・影 ----
+     radius-* = 角の丸み(control = 入力欄・ボタン、card = カード、overlay = ダイアログ・メニュー)
+     radius-scale = sm〜xl にかける倍率(1 が既定。全体の角丸を、1 つの数で変える)
+     control-height-* = ボタン・入力欄の高さ(sm / md / lg)
+  */
+  --jimble-radius-scale: 1;
+  --jimble-radius-sm: calc(0.25rem * var(--jimble-radius-scale));
+  --jimble-radius-md: calc(0.375rem * var(--jimble-radius-scale));
+  --jimble-radius-lg: calc(0.5rem * var(--jimble-radius-scale));
+  --jimble-radius-xl: calc(0.75rem * var(--jimble-radius-scale));
+  --jimble-radius-full: 9999px;
+  --jimble-radius-control: var(--jimble-radius-lg);
+  --jimble-radius-card: var(--jimble-radius-lg);
+  --jimble-radius-overlay: var(--jimble-radius-xl);
+  --jimble-control-height-sm: 2rem;
+  --jimble-control-height-md: 2.25rem;
+  --jimble-control-height-lg: 2.5rem;
+  --jimble-shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --jimble-shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --jimble-shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --jimble-shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  /* 面の高さの組み: raised = 持ち上がった面(surface-raised)の影 / overlay = 重なる面(surface-overlay)の影 */
+  --jimble-shadow-raised: var(--jimble-shadow-sm);
+  --jimble-shadow-overlay: var(--jimble-shadow-lg);
+
+  /* ---- フォント・余白 ----
+     font-sans = 本文のフォント / font-mono = コードのフォント / spacing = 余白の基準(4px)
+     font-size-scale = 文字の大きさ(xs〜xl)にかける倍率(1 が既定)
+  */
+  --jimble-font-sans:
+    system-ui, 'Hiragino Sans', 'Noto Sans JP', 'Yu Gothic UI', Meiryo, sans-serif;
+  --jimble-font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --jimble-font-size-scale: 1;
+  --jimble-font-size-xs: calc(0.75rem * var(--jimble-font-size-scale));
+  --jimble-font-size-sm: calc(0.875rem * var(--jimble-font-size-scale));
+  --jimble-font-size-base: calc(1rem * var(--jimble-font-size-scale));
+  --jimble-font-size-lg: calc(1.125rem * var(--jimble-font-size-scale));
+  --jimble-font-size-xl: calc(1.25rem * var(--jimble-font-size-scale));
+  --jimble-spacing: 0.25rem;
+
+  /* ---- 動き・フォーカス ----
+     focus-ring-width = フォーカスリングの太さ / duration-* = アニメーションの長さ(視差効果を減らす設定では止まります)
+  */
+  --jimble-focus-ring-width: 2px;
+  --jimble-duration-fast: 100ms;
+  --jimble-duration-base: 150ms;
+  --jimble-duration-slow: 250ms;
+  --jimble-ease-standard: cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- 部品ごとの見た目（続き。jimble-ui 0.8.0 以降） ----
+     すべて、既定の値と同じです。変えると、その部品（または、その種類の部品すべて）だけ変わります。
+     radius = 角丸 / padding = 内側の余白 / width・height = 大きさ
+  */
+  --jimble-button-radius: var(--jimble-radius-control);
+  --jimble-button-font-weight: 600;
+  --jimble-input-radius: var(--jimble-radius-control);
+  --jimble-input-bg: var(--jimble-color-surface);
+  --jimble-input-fg: var(--jimble-color-text);
+  --jimble-input-ring: var(--jimble-color-ring-control);
+  --jimble-input-ring-focus: var(--jimble-color-ring-focus);
+  --jimble-input-ring-invalid: var(--jimble-color-ring-invalid);
+  --jimble-input-placeholder: var(--jimble-color-text-placeholder);
+  /* バッジの色（jimble-ui 0.15.0 以降。種類ごとの既定があるので、必要なときだけ）
+  --jimble-badge-bg: var(--jimble-color-surface-sunken);
+  --jimble-badge-text: var(--jimble-color-text-secondary);
+  --jimble-badge-border: var(--jimble-color-ring-control);
+  --jimble-badge-dot-color: currentColor;
+  */
+  /* 画面上部の知らせ（バナー）の色（種類ごとの既定があるので、必要なときだけ）
+  --jimble-banner-bg: var(--jimble-color-surface-inverse);
+  --jimble-banner-text: var(--jimble-color-text-on-primary);
+  */
+  /* アバターの大きさと輪（大きさは size ごと、輪は群の中で面の色になるので、必要なときだけ）
+  --jimble-avatar-size: 2rem;
+  --jimble-avatar-ring: transparent;
+  */
+  --jimble-card-radius: var(--jimble-radius-card);
+  --jimble-card-padding: calc(var(--jimble-spacing) * 4);
+  /* sticky-footer / sticky-header（jimble-ui 0.15.0 以降）
+  --jimble-card-sticky-offset: 0;
+  --jimble-card-sticky-bg: var(--jimble-color-surface);
+  --jimble-card-sticky-shadow: 0 -4px 6px -4px rgb(0 0 0 / 0.15);
+  */
+  --jimble-alert-radius: var(--jimble-radius-card);
+  --jimble-alert-padding: calc(var(--jimble-spacing) * 4);
+  --jimble-button-primary-bg: var(--jimble-color-primary-600);
+  --jimble-button-secondary-bg: var(--jimble-color-surface);
+  --jimble-button-danger-bg: var(--jimble-color-danger-600);
+  --jimble-button-ghost-bg: transparent;
+  --jimble-button-primary-bg-hover: var(--jimble-color-primary-500);
+  --jimble-button-primary-fg-hover: var(--jimble-color-text-on-primary);
+  --jimble-button-secondary-bg-hover: var(--jimble-color-surface-muted);
+  --jimble-button-secondary-fg-hover: var(--jimble-color-text);
+  --jimble-button-danger-bg-hover: var(--jimble-color-danger-700);
+  --jimble-button-danger-fg-hover: var(--jimble-color-text-on-primary);
+  --jimble-button-ghost-bg-hover: var(--jimble-color-surface-sunken);
+  --jimble-button-ghost-fg-hover: var(--jimble-color-text);
+  --jimble-dialog-radius: var(--jimble-radius-overlay);
+  --jimble-backdrop-opacity: 50%;
+  --jimble-dialog-padding: calc(var(--jimble-spacing) * 4);
+  --jimble-drawer-radius: var(--jimble-radius-overlay);
+  --jimble-toast-radius: var(--jimble-radius-overlay);
+  --jimble-menu-radius: var(--jimble-radius-overlay);
+  --jimble-select-radius: var(--jimble-radius-overlay);
+  --jimble-combobox-radius: var(--jimble-radius-overlay);
+  --jimble-date-input-popup-radius: var(--jimble-radius-overlay);
+  --jimble-color-input-popup-radius: var(--jimble-radius-overlay);
+  --jimble-file-input-radius: var(--jimble-radius-control);
+  --jimble-file-input-button-hover-bg: var(--jimble-color-surface-sunken);
+  --jimble-file-input-button-hover-fg: var(--jimble-color-text);
+  --jimble-tooltip-radius: var(--jimble-radius-md);
+  --jimble-code-editor-max-height: 20rem;
+  --jimble-code-editor-variable-bg: var(--jimble-color-surface-accent);
+  --jimble-code-editor-variable-fg: var(--jimble-color-text-accent);
+  --jimble-code-editor-variable-radius: var(--jimble-radius-sm);
+  --jimble-tooltip-max-width: 20rem;
+  --jimble-table-cell-padding-x: 3;
+  --jimble-table-cell-padding-y: 2;
+  --jimble-table-max-height: none;
+  --jimble-kanban-column-width: 18rem;
+  --jimble-dual-listbox-height: 16rem;
+  --jimble-app-shell-header-height: 3.5rem;
+  --jimble-app-shell-sidebar-width: 16rem;
+  --jimble-app-shell-sidebar-collapsed-width: 4rem;
+  --jimble-z-sticky: 10;
+  --jimble-z-drawer: 20;
+  --jimble-opacity-disabled: 0.5;
+  --jimble-opacity-loading: 0.6;
+
+  /* ---- 上級（コメントアウトしてあります。使うときは、コメントを外して値を書く） ----
+     大きさ（sm / md / lg）や、ボタンの種類（primary・secondary・danger・ghost）ごとに、
+     既定の値が違うものです。指定すると、すべての大きさ・すべての種類に、同じ値が効きます。
+  --jimble-button-bg: #4f46e5;
+  --jimble-button-bg-hover: #4338ca;
+  --jimble-button-fg: #ffffff;
+  --jimble-button-fg-hover: #ffffff;
+  --jimble-button-ring: transparent;
+  --jimble-button-height: 2.25rem;
+  --jimble-button-padding-x: 0.75rem;
+  --jimble-icon-button-hover-bg: var(--jimble-color-surface-sunken);
+  --jimble-icon-button-hover-fg: var(--jimble-color-text);
+  --jimble-button-gap: 0.5rem;
+  --jimble-input-height: 2.25rem;
+  --jimble-input-padding-x: 0.75rem;
+  --jimble-input-width: 100%;
+  --jimble-icon-size: 1.25rem;
+  --jimble-spinner-size: 1.5rem;
+  --jimble-progress-fill: var(--jimble-color-text-accent);
+  --jimble-skeleton-width: 100%;
+  --jimble-skeleton-height: 0.75rem;
+  --jimble-skeleton-radius: var(--jimble-radius-sm);
+  --jimble-stepper-complete-color: var(--jimble-color-primary-600);
+  --jimble-stepper-current-color: var(--jimble-color-primary-600);
+  --jimble-stepper-upcoming-color: var(--jimble-color-ring-control);
+  --jimble-stepper-connector-color: var(--jimble-color-ring-divider);
+  --jimble-code-editor-font-family: var(--jimble-font-mono);
+  --jimble-description-label-width: 8rem;
+  --jimble-app-shell-main-padding: 1.5rem;
+  */
+}
