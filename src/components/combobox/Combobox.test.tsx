@@ -457,10 +457,11 @@ describe('Combobox: load', () => {
 
   it('debounces calls and shows returned items as-is (no filtering)', async () => {
     const load = vi.fn(async (q: string) => items.map((i) => ({ ...i, label: `${i.label}:${q}` })))
-    const { user, input, shown } = setup({ load, loadDelay: 30 })
+    // 待ち時間は、負荷が高いマシンで 2 文字の入力にかかる時間より十分に長くする（短いと入力の途中で呼ばれて失敗する）
+    const { user, input, shown } = setup({ load, loadDelay: 300 })
     await user.type(input, 'ab')
     expect(load).not.toHaveBeenCalled()
-    await tick(80)
+    await tick(400)
     expect(load).toHaveBeenCalledTimes(1)
     expect(load.mock.calls[0]![0]).toBe('ab')
     expect(shown()).toEqual(['アルファ:ab', 'ブラボー:ab'])
