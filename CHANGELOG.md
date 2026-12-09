@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/hidemikimura/jimble-ui-react/compare/v0.1.0...v0.2.0) (2026-12-09)
+
+
+### 追加
+
+* **button:** expose the variant as data-variant for theme CSS ([78329a5](https://github.com/hidemikimura/jimble-ui-react/commit/78329a52a381a706ce896fe5a384d341336861d5))
+
 ## 0.1.0 (2026-12-09)
 
 
