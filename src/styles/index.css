@@ -1,0 +1,24 @@
+/*
+ * jimble-ui-react のスタイルの入口（ビルドして dist/styles.css として配る）。
+ *
+ * - 部品のクラスは Tailwind の接頭辞 `jb:` 付き（`jb:flex`）。利用者の Tailwind・CSS と衝突しない。
+ * - Tailwind の preflight は読み込まない（利用者のページをリセットしない）。代わりに base.css が、
+ *   `jb:` のクラスを持つ要素（= 部品の内部）だけをリセットする。
+ * - トークンは元の jimble-ui と同じ `--jimble-*`。上書きの手段も同じ（CSS 変数 → data-part → 子要素）。
+ */
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss/theme.css' layer(theme) prefix(jb);
+@import 'tailwindcss/utilities.css' layer(utilities);
+@import './theme.css';
+@import './runtime-vars.generated.css';
+@import './base.css';
+@import './components.css';
+
+/* クラス名のスキャン対象。クラスは完全な文字列リテラルで書くこと */
+@source '../components';
+/* テストの中だけにあるクラスを配布物に入れない */
+@source not '../components/**/*.test.tsx';
+@source not '../components/**/*.test.ts';
+@source not '../components/**/*.test.helper.tsx';
+@source '../internal';

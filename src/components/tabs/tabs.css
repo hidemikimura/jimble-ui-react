@@ -1,0 +1,8 @@
+/* 強制色モードでは、選択中のタブの色（下線・文字色）が消えるので、選択色（Highlight）で塗る */
+@media (forced-colors: active) {
+  [data-jimble='tabs'] [data-part='tab'][aria-selected='true'] {
+    forced-color-adjust: none;
+    background-color: Highlight !important;
+    color: HighlightText !important;
+  }
+}

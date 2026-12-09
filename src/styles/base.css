@@ -1,0 +1,79 @@
+/* 部品の root（.jimble）の共通指定と、部品の内部だけに効くリセット（Tailwind preflight の必要な部分） */
+@layer base {
+  :where(.jimble) {
+    font-family: var(--_t-font-sans);
+    color: var(--_t-color-fg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* `jb:` のクラスを持つ要素 = 部品の内部の要素。利用者の要素には効かない */
+  :where([class*='jb:']),
+  :where([class*='jb:'])::before,
+  :where([class*='jb:'])::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    border: 0 solid;
+  }
+  :where(button[class*='jb:'], input[class*='jb:'], select[class*='jb:'], textarea[class*='jb:']) {
+    font: inherit;
+    font-feature-settings: inherit;
+    font-variation-settings: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+    background-color: transparent;
+    border-radius: 0;
+    opacity: 1;
+  }
+  :where(button[class*='jb:']) {
+    appearance: button;
+  }
+  :where(a[class*='jb:']) {
+    color: inherit;
+    text-decoration: inherit;
+  }
+  :where(h1, h2, h3, h4, h5, h6, p, dl, dd, ul, ol, table)[class*='jb:'] {
+    font-size: inherit;
+    font-weight: inherit;
+    list-style: none;
+  }
+  :where(table[class*='jb:']) {
+    border-collapse: collapse;
+    text-indent: 0;
+    border-color: inherit;
+  }
+  :where(svg[class*='jb:']) {
+    display: block;
+    vertical-align: middle;
+    flex-shrink: 0;
+  }
+  :where(dialog[class*='jb:']) {
+    color: inherit;
+    background: transparent;
+    max-width: none;
+    max-height: none;
+  }
+  :where(input[class*='jb:'])::placeholder,
+  :where(textarea[class*='jb:'])::placeholder {
+    opacity: 1;
+    color: var(--_t-color-fg-placeholder);
+  }
+  :where([hidden]:not([hidden='until-found']))[class*='jb:'] {
+    display: none !important;
+  }
+
+  /* ブラウザの自動入力で、内側の input だけが塗られないようにする（元の base.css と同じ） */
+  :where(input[class*='jb:']):-webkit-autofill,
+  :where(input[class*='jb:']):-webkit-autofill:hover,
+  :where(input[class*='jb:']):-webkit-autofill:focus,
+  :where(textarea[class*='jb:']):-webkit-autofill {
+    -webkit-box-shadow: 0 0 0 100rem var(--_bg, var(--_t-color-surface)) inset;
+    -webkit-text-fill-color: var(--_fg, var(--_t-color-fg));
+    caret-color: var(--_fg, var(--_t-color-fg));
+  }
+  :where(input[class*='jb:']):autofill,
+  :where(textarea[class*='jb:']):autofill {
+    background-color: transparent;
+    color: inherit;
+  }
+}

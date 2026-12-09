@@ -1,0 +1,70 @@
+/* 遊び場の外枠だけの CSS（ライブラリの一部ではない） */
+:root {
+  color-scheme: light;
+  font-family: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+}
+:root[data-scheme='dark'] {
+  color-scheme: dark;
+  background: #111827;
+  color: #f3f4f6;
+}
+body {
+  margin: 0;
+}
+.pg-layout {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  min-height: 100vh;
+}
+.pg-nav {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100vh;
+  overflow: auto;
+  padding: 16px;
+  border-right: 1px solid #e5e7eb44;
+  box-sizing: border-box;
+}
+.pg-nav a {
+  display: block;
+  padding: 4px 8px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+  font-size: 14px;
+}
+.pg-nav a:hover {
+  background: #6366f122;
+}
+.pg-main {
+  padding: 24px 32px 96px;
+  max-width: 960px;
+}
+.pg-section {
+  margin-bottom: 48px;
+  scroll-margin-top: 16px;
+}
+.pg-section > h2 {
+  font-size: 20px;
+  margin: 0 0 12px;
+}
+.pg-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+.pg-stack {
+  display: grid;
+  gap: 16px;
+  max-width: 480px;
+}
+.pg-toolbar {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 24px;
+  font-size: 14px;
+}

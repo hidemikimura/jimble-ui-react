@@ -1,0 +1,47 @@
+/* Drawer: 画面の端からスライドして出入りする。display / overlay も遷移させるので、閉じる動きも付く */
+@layer components {
+  [data-jimble='drawer'] {
+    --_from: 100% 0;
+    translate: var(--_from);
+    transition:
+      translate 200ms var(--_t-ease-standard),
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  [data-jimble='drawer'][data-placement='start'] {
+    --_from: -100% 0;
+  }
+  [data-jimble='drawer'][data-placement='top'] {
+    --_from: 0 -100%;
+  }
+  [data-jimble='drawer'][data-placement='bottom'] {
+    --_from: 0 100%;
+  }
+  [data-jimble='drawer'][open] {
+    translate: 0 0;
+  }
+  [data-jimble='drawer']::backdrop {
+    opacity: 0;
+    transition:
+      opacity 200ms linear,
+      overlay 200ms allow-discrete,
+      display 200ms allow-discrete;
+  }
+  [data-jimble='drawer'][open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    [data-jimble='drawer'][open] {
+      translate: var(--_from);
+    }
+    [data-jimble='drawer'][open]::backdrop {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-jimble='drawer'],
+    [data-jimble='drawer']::backdrop {
+      transition: none;
+    }
+  }
+}

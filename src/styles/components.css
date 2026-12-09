@@ -1,0 +1,6 @@
+/* Tailwind のクラスで書きにくい部品ごとの CSS（anchor positioning・forced-colors など）。部品を足したらここに import する */
+@import '../components/tooltip/tooltip.css';
+@import '../components/tabs/tabs.css';
+@import '../components/switch/switch.css';
+@import '../components/radio-group/radio-group.css';
+@import '../components/drawer/drawer.css';

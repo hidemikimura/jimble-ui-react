@@ -1,0 +1,32 @@
+/*
+ * 強制色モードでは、背景色・影が消えて、つまみ(白)や、オンのトラック(主色)が見えなくなる。
+ * オフ = 枠だけのトラック + 文字色のつまみ、オン = 選択色(Highlight)のトラック + その上の文字色(HighlightText)のつまみ。
+ */
+@layer components {
+  @media (forced-colors: active) {
+    [data-jimble='switch'] [data-part='track'] {
+      forced-color-adjust: none;
+      background-color: Canvas !important;
+      outline: 2px solid CanvasText !important;
+      outline-offset: -2px !important;
+    }
+    [data-jimble='switch'] [data-part='thumb'] {
+      forced-color-adjust: none;
+      background-color: CanvasText !important;
+      box-shadow: none !important;
+    }
+    [data-jimble='switch'] [data-part='control']:checked ~ [data-part='track'] {
+      background-color: Highlight !important;
+    }
+    [data-jimble='switch'] [data-part='control']:checked ~ [data-part='thumb'] {
+      background-color: HighlightText !important;
+    }
+    [data-jimble='switch'] [data-part='control']:focus-visible ~ [data-part='track'] {
+      outline: 2px solid Highlight !important;
+      outline-offset: 2px !important;
+    }
+    [data-jimble='switch'] [data-part='control']:disabled ~ [data-part='track'] {
+      outline-color: GrayText !important;
+    }
+  }
+}

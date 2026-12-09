@@ -1,0 +1,30 @@
+/* 強制色モードでは、背景色が消える。オフ = 枠だけの丸、オン = 選択色(Highlight)の枠と点 */
+@layer components {
+  @media (forced-colors: active) {
+    [data-jimble='radio'] [data-part='indicator'] {
+      forced-color-adjust: none;
+      background-color: Canvas !important;
+      outline: 2px solid CanvasText !important;
+      outline-offset: -2px !important;
+      box-shadow: none !important;
+    }
+    [data-jimble='radio'] [data-part='dot'] {
+      forced-color-adjust: none;
+      background-color: CanvasText !important;
+    }
+    [data-jimble='radio'] [data-part='indicator']:checked {
+      outline-color: Highlight !important;
+    }
+    [data-jimble='radio'] [data-part='indicator']:checked ~ [data-part='dot'] {
+      background-color: Highlight !important;
+    }
+    [data-jimble='radio'] [data-part='indicator']:disabled {
+      outline-color: GrayText !important;
+    }
+    /* 区切った見た目: 選ばれたものを、選択色の枠で示す */
+    [data-jimble='radio'][data-segmented]:has(:checked) {
+      outline: 2px solid Highlight !important;
+      outline-offset: -2px;
+    }
+  }
+}
