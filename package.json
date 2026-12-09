@@ -68,7 +68,8 @@
     "gen:skill": "node scripts/gen-skill.ts",
     "check-package": "publint --strict && attw --pack . --profile esm-only --exclude-entrypoints ./styles.css ./tokens.css ./density.css",
     "pack-smoke": "node scripts/pack-smoke.ts",
-    "prepublishOnly": "npm run gen:check && npm run typecheck && npm test && npm run build && npm run check-package"
+    "prepublishOnly": "npm run check-release && npm run gen:check && npm run typecheck && npm test && npm run build && npm run check-package && npm run pack-smoke",
+    "check-release": "node scripts/check-release.ts"
   },
   "peerDependencies": {
     "react": ">=19",

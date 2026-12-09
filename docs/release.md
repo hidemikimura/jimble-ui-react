@@ -1,43 +1,43 @@
 # リリース手順
 
-リリースは **release-please** が自動化しています。人が行うのは「リリース PR をマージする」ことと、初回の準備だけです。
+バージョンと CHANGELOG は **release-please**（GitHub Actions）が作り、**npm への公開は手元から `npm publish`** で行います。
 
-## 初回の準備（一度だけ）
+## 準備（一度だけ）
 
-以下は、リポジトリの持ち主が GitHub / npm で設定します（トークンや権限に関わるため、自動化していません）。
+1. GitHub の **Settings → Actions → General → Workflow permissions** で、「Read and write permissions」と「Allow GitHub Actions to create and approve pull requests」を有効にする（release-please がリリース PR を作るため。設定済み）。
+2. 手元で npm にログインする（`@hidemikimura` のスコープを持つアカウント。二段階認証を有効にしておく）。
 
-### 1. GitHub
-
-1. **Settings → Actions → General → Workflow permissions**: 「Read and write permissions」を選び、「Allow GitHub Actions to create and approve pull requests」にチェックを入れる（release-please がリリース PR を作るため）。
-2. **Settings → Pages → Build and deployment → Source**: 「GitHub Actions」（ドキュメントサイト。設定済み）。
-3. （任意）master ブランチを保護し、CI の `check` を必須のチェックにする。
-
-### 2. npm
-
-パッケージ名は `@hidemikimura/jimble-ui-react`（スコープ付き）です。`@hidemikimura` のスコープを持つアカウントで作業します。
-
-npm の Trusted Publishing（トークン不要の認証）は、**パッケージがすでに存在しないと設定できません**。そのため、次の順序で進めます。
-
-1. **初回だけトークンで公開する。**
-   1. npmjs.com の **Access Tokens → Generate New Token → Granular Access Token** で、トークンを作る。
-      - **Packages and scopes**: まだパッケージが無いので、**スコープ `@hidemikimura` を選び、Read and write** にする。
-      - **Expiration**: 短めにする（初回の公開が済んだら消す）。
-      - CI から公開するので、2FA を要求しない設定が必要になることがある（画面の表示に従う）。
-   2. GitHub の **Settings → Secrets and variables → Actions** に `NPM_TOKEN` として登録する。
-   3. 下の「通常のリリース」の手順で、最初のリリース（0.1.0）を公開する。
-2. **Trusted Publishing に切り替える。**
-   1. npmjs.com のパッケージの **Settings → Trusted publishing** で GitHub Actions を追加する: Organization or user = `hidemikimura`、Repository = `jimble-ui-react`、Workflow filename = `release.yml`。
-   2. GitHub の `NPM_TOKEN` と、npm のトークンを**削除**する。
-   3. 以後は OIDC で認証して公開される（`--provenance` により、由来が npm のページに表示される）。
-
-手元から `npm publish` で初回を公開してもかまいません（`npm login` のあと、`npm publish`。`prepublishOnly` で検査とビルドが走ります）。provenance は CI でしか作れないので、`package.json` の `publishConfig` には書かず、CI の `npm publish --provenance` だけで付けています。手元から公開した版には provenance が付かないので、2 回目以降は上の CI から公開してください。
+```sh
+npm login
+npm whoami   # hidemikimura と出れば OK
+```
 
 ## 通常のリリース
 
-1. 変更を master にマージする（Conventional Commits）。
-2. release-please が **「chore(master): release x.y.z」というリリース PR** を作る（バージョンと CHANGELOG を更新）。マージするたびに更新される。
-3. リリース PR をマージする → タグと GitHub Release が作られ、`publish` ジョブが走る。型・テスト・ビルド・配布物の検査・スモークテストを通ってから、`npm publish --provenance` が実行される。
-4. 公開後に、`npm view @hidemikimura/jimble-ui-react` で版を確かめる。
+1. 変更を master にマージする（Conventional Commits。`feat` / `fix` などがあると、リリース PR が作られる）。
+2. release-please が **「chore(master): release x.y.z」というリリース PR** を作る（package.json の版と CHANGELOG を更新）。マージするたびに更新される。
+3. リリース PR をマージする → タグ（`vx.y.z`）と GitHub Release が作られる。
+4. 手元で master を最新にして、公開する。
+
+   ```sh
+   git switch master
+   git pull
+   npm ci
+   npm publish
+   ```
+
+   `npm publish` は、先に `prepublishOnly` で次を確かめ、どれかが失敗すると公開しない。
+   - `check-release`: master にいて、コミットしていない変更がなく、`origin/master` と同じコミットで、その版がまだ npm に無い
+   - 生成物が最新（`gen:check`）・型・テスト・ビルド
+   - 配布物の検査（`check-package`: publint + are-the-types-wrong）
+   - `pack-smoke`: npm pack したものを空のプロジェクトに入れ、サーバー描画・Vite のビルド・型を確かめる
+
+   二段階認証のコードを聞かれたら入力する。
+5. 公開されたか確かめる。
+
+   ```sh
+   npm view @hidemikimura/jimble-ui-react version
+   ```
 
 ## バージョンの決まり方
 
@@ -47,11 +47,7 @@ npm の Trusted Publishing（トークン不要の認証）は、**パッケー�
 | `feat:` | minor | minor |
 | `feat!:` / `BREAKING CHANGE:` | **minor**（0.x は minor が互換性を壊してよい） | major |
 
-最初のリリースは **0.1.0** です（`release-please-config.json` の `initial-version`）。
-
-## 手元での確認
-
-公開せずに配布物を確認できます。
+## 手元での確認（公開しない）
 
 ```sh
 npm run build
@@ -66,10 +62,11 @@ npm pack --dry-run      # 含まれるファイルの一覧
 - 部品の入口（`.` と `./code-editor`）には `'use client'` を付ける（`vite.config.ts` の `banner`）。
 - 型定義の相対 import には、ビルドの後で拡張子を付ける（`scripts/fix-dts-extensions.ts`。node16 / nodenext の利用者のため）。
 - `skills/jimble-ui-react/` を同梱する。
+- 手元から公開するので、provenance は付かない。
 
 ## 困ったとき
 
-- **リリース PR が作られない**: コミットが Conventional Commits か、`feat` / `fix` などを含むか確認する。`docs` / `chore` だけでは作られない。Actions に PR を作る権限があるかも確認する（上の GitHub の 1）。
-- **publish ジョブが 403 / 404 になる**: 初回は、`NPM_TOKEN` にスコープ `@hidemikimura` の Read and write があるか、2FA の設定でトークンが弾かれていないかを確認する。Trusted Publishing に切り替えたあとは、Workflow filename が `release.yml` と一致しているかを確認する。
-- **publish ジョブだけが止まった・失敗した**: 実行画面の「Re-run」で再実行すると、release-please が「リリースは作成済み」と判断して、**publish が飛ばされます**。代わりに、Actions の **Release → Run workflow** で、公開するタグ（例: `v0.2.0`）を指定して手動実行する。
+- **リリース PR が作られない**: コミットが Conventional Commits か、`feat` / `fix` などを含むか確認する。`docs` / `chore` だけでは作られない。
+- **`check-release` で止まった**: 表示された理由を直す。リリース PR のマージを取り込んでいない（`git pull`）、作業中の変更がある、すでに公開した版を出そうとしている、のどれか。
+- **テストが手元だけで失敗する**: ほかの重い処理を止めてから、もう一度 `npm publish` する。続くようなら、そのテストを直す（CI の結果も確認する）。
 - **公開を取り消したい**: 公開から 72 時間以内なら `npm unpublish @hidemikimura/jimble-ui-react@x.y.z` できる。それ以降は `npm deprecate` を使う。
