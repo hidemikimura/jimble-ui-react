@@ -112,3 +112,16 @@ describe('Button', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('Button: data-variant', () => {
+  it('exposes the variant on the root for theme CSS (default secondary)', () => {
+    render(
+      <>
+        <Button>既定</Button>
+        <Button variant="primary">主</Button>
+      </>,
+    )
+    expect(screen.getByRole('button', { name: '既定' })).toHaveAttribute('data-variant', 'secondary')
+    expect(screen.getByRole('button', { name: '主' })).toHaveAttribute('data-variant', 'primary')
+  })
+})

@@ -38,6 +38,14 @@ description: 操作の実行・ページ遷移に使うボタン
 
 ::example button/customize
 
+root（`[data-jimble='button']`）には、見た目の種類 `data-variant`（`primary` など）と、状態 `data-loading`・`data-disabled`・`data-icon-only` が付きます。テーマの CSS で、種類ごとに変数を変えられます。
+
+```css
+[data-jimble='button'][data-variant='primary'] {
+  --jimble-button-shadow: inset 0 1px 0 0 rgb(255 255 255 / 0.2);
+}
+```
+
 ## Do / Don't
 
 ::dos button

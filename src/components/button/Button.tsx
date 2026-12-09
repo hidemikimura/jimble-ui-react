@@ -187,6 +187,8 @@ export function Button(props: ButtonProps) {
   const common = {
     'data-jimble': 'button',
     'data-part': 'base',
+    // テーマの CSS が見た目の種類ごとに変数を変えられるように（元の [variant] 属性に当たる）
+    'data-variant': variant,
     'data-loading': loading || undefined,
     'data-disabled': disabled || undefined,
     'data-icon-only': iconOnly || undefined,
