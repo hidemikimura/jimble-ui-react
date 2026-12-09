@@ -6,7 +6,11 @@ import { axe } from 'vitest-axe'
 import { setLocale } from '../../i18n'
 import ja from '../../i18n/messages'
 import { Button } from '../button/Button'
+import { Checkbox } from '../checkbox/Checkbox'
 import { Input } from '../input/Input'
+import { Radio } from '../radio-group/Radio'
+import { RadioGroup } from '../radio-group/RadioGroup'
+import { Switch } from '../switch/Switch'
 import { Field } from './Field'
 
 const describedIds = (el: HTMLElement) => (el.getAttribute('aria-describedby') ?? '').split(' ').filter(Boolean)
@@ -299,5 +303,34 @@ describe('Field', () => {
       </form>,
     )
     expect(await axe(container)).toHaveNoViolations()
+  })
+})
+
+describe('Field: replacing validate re-validates toggles and radios', () => {
+  const rerenderWith = (makeControl: () => React.ReactNode, getEl: () => HTMLInputElement) => {
+    const { rerender } = render(<Field label="同意" validate={() => null}>{makeControl()}</Field>)
+    expect(getEl().validationMessage).toBe('')
+    rerender(<Field label="同意" validate={() => '同意が必要です'}>{makeControl()}</Field>)
+    expect(getEl().validationMessage).toBe('同意が必要です')
+  }
+
+  it('Checkbox', () => {
+    rerenderWith(() => <Checkbox name="agree">同意する</Checkbox>, () => screen.getByRole('checkbox') as HTMLInputElement)
+  })
+
+  it('Switch', () => {
+    rerenderWith(() => <Switch name="on">通知</Switch>, () => screen.getByRole('switch') as HTMLInputElement)
+  })
+
+  it('RadioGroup', () => {
+    rerenderWith(
+      () => (
+        <RadioGroup name="plan">
+          <Radio value="a">A</Radio>
+          <Radio value="b">B</Radio>
+        </RadioGroup>
+      ),
+      () => screen.getAllByRole('radio')[0] as HTMLInputElement,
+    )
   })
 })

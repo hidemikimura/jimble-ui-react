@@ -1,0 +1,346 @@
+/* ドキュメントサイト自体のスタイル。本文（Markdown）の見た目は @scope で .content の中だけに効かせ、
+   動く例（.example-preview）の中には効かせない（部品の見た目を、サイトの CSS で変えないため） */
+:root {
+  color-scheme: light dark;
+  --fg: light-dark(#111827, #f3f4f6);
+  --muted: light-dark(#4b5563, #9ca3af);
+  --line: light-dark(#e5e7eb, #374151);
+  --bg: light-dark(#fff, #111827);
+  --bg-subtle: light-dark(#f9fafb, #030712);
+  --bg-code: light-dark(#f3f4f6, #1f2937);
+  --current-bg: light-dark(#e0e7ff, #1e1b4b);
+  --current-fg: light-dark(#3730a3, #c7d2fe);
+  --accent: light-dark(#4f46e5, #a5b4fc);
+  /* Do / Don't の見出し（白・黒の背景で 4.5:1 以上） */
+  --ok: light-dark(#15803d, #4ade80);
+  --ng: light-dark(#b91c1c, #f87171);
+  font-family: system-ui, 'Hiragino Sans', 'Noto Sans JP', sans-serif;
+  color: var(--fg);
+  line-height: 1.7;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+}
+.skip {
+  position: absolute;
+  left: -999px;
+}
+.skip:focus {
+  left: 8px;
+  top: 8px;
+  z-index: 20;
+  background: var(--bg);
+  padding: 8px 12px;
+  outline: 2px solid var(--accent);
+}
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  height: 3.5rem;
+  padding: 0 1rem;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+.brand {
+  font-weight: 700;
+  font-size: 1.125rem;
+  color: var(--fg);
+  text-decoration: none;
+}
+.site-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-left: auto;
+}
+.repo {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+.site-body {
+  display: grid;
+  grid-template-columns: 15rem minmax(0, 1fr);
+  max-width: 80rem;
+  margin: 0 auto;
+}
+.site-nav {
+  position: sticky;
+  top: 3.5rem;
+  align-self: start;
+  max-height: calc(100dvh - 3.5rem);
+  overflow: auto;
+  padding: 1rem;
+  border-right: 1px solid var(--line);
+}
+.site-nav h2 {
+  margin: 1rem 0 0.25rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.site-nav h3 {
+  margin: 0.75rem 0 0.125rem 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+.site-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-nav a {
+  display: block;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.375rem;
+  color: var(--fg);
+  font-size: 0.875rem;
+  text-decoration: none;
+}
+.site-nav a:hover {
+  background: var(--bg-code);
+}
+.site-nav a[aria-current='page'] {
+  background: var(--current-bg);
+  color: var(--current-fg);
+  font-weight: 600;
+}
+.site-nav a:focus-visible,
+.brand:focus-visible,
+.repo:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.content {
+  min-width: 0;
+  padding: 1.5rem 2rem 4rem;
+}
+
+@scope (.content) to (.example-preview) {
+  h1 {
+    margin: 0 0 0.5rem;
+    font-size: 1.75rem;
+  }
+  h2 {
+    margin: 2.5rem 0 0.5rem;
+    font-size: 1.25rem;
+  }
+  h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-size: 1rem;
+  }
+  .lead {
+    margin-top: 0;
+    color: var(--muted);
+  }
+  a {
+    color: var(--accent);
+  }
+  a:focus-visible,
+  summary:focus-visible,
+  .table-wrap:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  code {
+    padding: 0.1em 0.35em;
+    border-radius: 0.25rem;
+    background: var(--bg-code);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.875em;
+  }
+  pre {
+    overflow: auto;
+    margin: 1rem 0;
+    padding: 0.75rem 1rem;
+    border-radius: 0.5rem;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+  pre code {
+    padding: 0;
+    background: none;
+  }
+  blockquote {
+    margin: 1rem 0;
+    padding: 0.25rem 1rem;
+    border-left: 4px solid var(--line);
+    color: var(--muted);
+  }
+  .table-wrap {
+    overflow-x: auto;
+    margin: 0.5rem 0 1rem;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.8125rem;
+  }
+  th,
+  td {
+    padding: 0.4rem 0.6rem;
+    border-bottom: 1px solid var(--line);
+    text-align: left;
+    vertical-align: top;
+  }
+  thead th {
+    background: var(--bg-subtle);
+    white-space: nowrap;
+  }
+  td code {
+    overflow-wrap: anywhere;
+  }
+  small {
+    color: var(--muted);
+  }
+  .required {
+    color: var(--ng);
+    font-weight: 600;
+  }
+  .api-import,
+  .api-note {
+    font-size: 0.875rem;
+    color: var(--muted);
+  }
+}
+
+/* 例: 見出し、動く例、畳めるソース */
+.example {
+  margin: 1.25rem 0 2rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+}
+.example-title {
+  margin: 0 !important;
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.875rem !important;
+}
+.example-preview {
+  padding: 1.25rem 1rem;
+  overflow-x: auto;
+}
+.example-preview iframe {
+  display: block;
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  color-scheme: inherit;
+}
+.frame-link {
+  margin: 0.5rem 0 0;
+  font-size: 0.8125rem;
+}
+.example-source {
+  position: relative;
+  border-top: 1px solid var(--line);
+}
+.example-source > summary {
+  padding: 0.375rem 1rem;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+.example-source pre {
+  margin: 0 !important;
+  border-radius: 0 0 0.5rem 0.5rem !important;
+}
+.copy {
+  position: absolute;
+  top: 0.25rem;
+  right: 0.5rem;
+  padding: 0.125rem 0.625rem;
+  border: 1px solid var(--line);
+  border-radius: 0.375rem;
+  background: var(--bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+.copy:focus-visible {
+  outline: 2px solid var(--accent);
+}
+.example-source:not([open]) .copy {
+  display: none;
+}
+
+.icon-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+  gap: 0.5rem;
+  margin: 1rem 0;
+  padding: 0;
+  list-style: none;
+}
+.icon-grid li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.75rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  text-align: center;
+}
+.icon-grid code {
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+/* Do / Don't。色だけに頼らず、見出しの文字（Do / Don't）で区別する */
+.dos {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  margin: 1rem 0;
+}
+.dos-col {
+  padding: 0.25rem 1rem;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--dos-accent);
+  border-radius: 0.5rem;
+}
+.dos-col h3 {
+  margin: 0.75rem 0 0.25rem;
+  color: var(--dos-accent);
+}
+.dos-col ul {
+  margin: 0.5rem 0 0.75rem;
+  padding-left: 1.25rem;
+}
+.dos-do {
+  --dos-accent: var(--ok);
+}
+.dos-dont {
+  --dos-accent: var(--ng);
+}
+
+/* iframe で開く例（frames/**） */
+body.frame {
+  margin: 0;
+}
+
+@media (max-width: 767px) {
+  .site-body {
+    display: block;
+  }
+  .site-nav {
+    position: static;
+    max-height: 40vh;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .content {
+    padding: 1rem 1rem 3rem;
+  }
+  .repo {
+    display: none;
+  }
+}

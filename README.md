@@ -3,6 +3,9 @@
 管理画面向け UI コンポーネントライブラリ [jimble-ui](https://github.com/hidemikimura/jimble-ui) の **React 版**です（React 19 + Tailwind CSS v4 + TypeScript）。
 見た目・トークン（`--jimble-*`）・アクセシビリティ・日本語の既定は元の Web Components 版と同じで、API は React の慣習（制御 / 非制御、`children`、コールバック）に合わせています。Web Components は含みません。
 
+- **ドキュメント**: <https://hidemikimura.github.io/jimble-ui-react/>（すべての部品の動く例・props の表・Do / Don't）
+- **AI 向けの skill**: [`skills/jimble-ui-react/`](skills/jimble-ui-react/SKILL.md)。プロジェクトの `.claude/skills/` にコピーすると、Claude Code などがこのライブラリの正しい書き方で画面を作ります（[使い方](https://hidemikimura.github.io/jimble-ui-react/guide/ai/)）
+
 - **密度を詰めたデザイン**（既定のコントロールの高さは 36px）。インディゴのアクセント、`shadow-sm` + `ring` の縁取り
 - **アクセシビリティ**: WCAG 2.2 AA と WAI-ARIA Authoring Practices を目標に、すべての部品を axe で自動テストしています
 - **日本語が既定**。辞書を差し替えれば他の言語にできます。IME の変換中の Enter / Esc で誤動作しません
@@ -116,7 +119,13 @@ npm test           # 単体テスト（Vitest + Testing Library + axe）と CSS 
 npm run typecheck
 npm run build      # dist/ を作る
 npm run lab        # テーマを作るサンプルサイト（theme-lab/）を起動。http://localhost:5199
+npm run dev:site   # ドキュメントサイト（site/）を起動。http://localhost:5190
+npm run build:site # site/dist/ を作る（GitHub Pages へは .github/workflows/pages.yml が master への push でデプロイ）
+npm run gen:skill  # skills/jimble-ui-react/ を作り直す（部品の props・ドキュメントの例・Do / Don't から生成）
+npm run gen:check  # 生成物（アイコン・CSS の変数・skill）が最新か確かめる
 ```
+
+ドキュメントの書き方は [site/README.md](site/README.md) にあります。GitHub Pages を初めて使うときは、リポジトリの Settings → Pages の Source を「GitHub Actions」にします。
 
 テーマ（CSS 変数）を画面で確かめながら作るには、[theme-lab](theme-lab/README.md) を使います。
 

@@ -36,7 +36,7 @@ export interface PaginationProps extends Omit<ComponentPropsWithRef<'nav'>, 'onC
   page?: number
   /** 最初のページ（非制御）。既定は 1 */
   defaultPage?: number
-  /** ページが選ばれた。リンクのときも呼ばれる（遷移は止めない。止めるなら event.preventDefault()） */
+  /** ページが選ばれた。リンクのときも呼ばれる。`event.preventDefault()` すると移動しない（リンクの遷移も、非制御のときのページの更新も止まる） */
   onPageChange?: (page: number, event: MouseEvent<HTMLElement>) => void
   /** ページ数。省略すると total と pageSize から求める */
   totalPages?: number
@@ -104,11 +104,13 @@ export function Pagination({
   const go = (target: number, event: MouseEvent<HTMLElement>) => {
     const next = Math.min(Math.max(1, target), pages)
     if (next === current) {
-      // 現在のページのリンクは、遷移も止める（ボタンと同じく何も起きない）
+      // 現在のページ: ボタンなら何もしない。リンクは元の版と同じく、そのまま遷移させる（再読み込み）
       if (!hrefOf) event.preventDefault()
       return
     }
     onPageChange?.(next, event)
+    // onPageChange で preventDefault() されたら移動しない（リンクの遷移も止まる）
+    if (event.defaultPrevented) return
     // 制御されていなければ自分で更新する（リンクで遷移するときも害はない）
     setPage(next)
   }

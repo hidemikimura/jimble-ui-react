@@ -18,6 +18,15 @@
         "lab"
       ],
       "port": 5199
+    },
+    {
+      "name": "docs",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev:site"
+      ],
+      "port": 5190
     }
   ]
 }

@@ -60,6 +60,7 @@ export interface ModalDialogOwnProps {
   footer?: ReactNode
   /** 内部の要素に足すクラス（元の ::part() の代わり） */
   classNames?: Partial<Record<DialogPart, string>>
+  /** 本文 */
   children?: ReactNode
 }
 

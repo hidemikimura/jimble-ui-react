@@ -108,11 +108,12 @@ export function RadioGroup({
     if (el) field.onValueChange(el, value)
   }
 
-  // 最初に 1 回検証しておく（Field の validate を、触れる前の送信でも効かせる）
+  // 最初・値の変化・Field の validate の差し替えのたびに検証し直す（表示は触れた後だけ）
+  const { onValueChange: validateNow } = field
   useEffect(() => {
     evaluate(current)
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+  }, [validateNow, current])
 
   useFormReset(
     rootRef,

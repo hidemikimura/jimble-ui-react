@@ -3,3 +3,9 @@ dist
 coverage
 *.log
 .DS_Store
+
+# ドキュメントサイトの生成物（site/plugins/pages.ts が作る）
+site/index.html
+site/guide/
+site/components/
+site/frames/

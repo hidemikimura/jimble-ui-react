@@ -26,7 +26,7 @@ export type NavItemPart = 'item' | 'link' | 'icon' | 'initial' | 'label' | 'badg
  * `href` は NavItem に渡したもの（ルーターが `to` を使うなら、自分で渡す）。
  */
 export interface NavItemLinkProps {
-  ref?: Ref<HTMLElement>
+  ref?: Ref<HTMLAnchorElement>
   href?: string
   target?: string
   rel?: string

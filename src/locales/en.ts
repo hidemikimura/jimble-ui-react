@@ -5,6 +5,7 @@ const en: Locale = {
   'common.loading': 'Loading',
   'table.selectAll': 'Select all rows',
   'table.selectRow': 'Select {name}',
+  'table.empty': 'No data',
   'alert.dismiss': 'Dismiss',
   'alert.info': 'Information',
   'alert.success': 'Success',

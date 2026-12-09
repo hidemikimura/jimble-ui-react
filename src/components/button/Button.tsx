@@ -88,13 +88,17 @@ interface ButtonOwnProps {
   suffix?: ReactNode
   /** 内部の要素に足すクラス（元の ::part() の代わり） */
   classNames?: Partial<Record<ButtonPart, string>>
+  /** ボタンの文字（ラベル） */
   children?: ReactNode
 }
 
 export type ButtonProps = ButtonOwnProps &
   (
     | ({ href?: undefined } & Omit<NativeButtonProps, keyof ButtonOwnProps>)
-    | ({ href: string } & Omit<NativeAnchorProps, keyof ButtonOwnProps>)
+    | ({
+        /** リンク先。付けると `<a>` として描画する（`target`・`rel` などのリンクの属性も受け取る） */
+        href: string
+      } & Omit<NativeAnchorProps, keyof ButtonOwnProps>)
   )
 
 /**

@@ -18,9 +18,10 @@
     "paths": {
       "@hidemikimura/jimble-ui-react": ["./src/index.ts"],
       "@hidemikimura/jimble-ui-react/icons": ["./src/icons/index.ts"],
-      "@hidemikimura/jimble-ui-react/code-editor": ["./src/components/code-editor/index.ts"]
+      "@hidemikimura/jimble-ui-react/code-editor": ["./src/components/code-editor/index.ts"],
+      "@hidemikimura/jimble-ui-react/locales/en": ["./src/locales/en.ts"]
     },
     "types": ["node", "vite/client", "vitest/globals", "@testing-library/jest-dom"]
   },
-  "include": ["src", "playground", "scripts", "theme-lab", "vite.config.ts", "vitest.setup.ts"]
+  "include": ["src", "playground", "scripts", "theme-lab", "site", "vite.config.ts", "vitest.setup.ts"]
 }

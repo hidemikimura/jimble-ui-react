@@ -79,3 +79,11 @@ describe('EmptyState', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('EmptyState: without heading', () => {
+  it('renders no empty heading element when heading is omitted', () => {
+    const { container } = render(<EmptyState description="説明だけ" />)
+    expect(container.querySelector('[data-part="heading"]')).toBeNull()
+    expect(screen.queryByRole('heading')).toBeNull()
+  })
+})

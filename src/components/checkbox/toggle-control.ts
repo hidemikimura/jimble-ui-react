@@ -44,12 +44,13 @@ export function useToggleControl(options: ToggleControlOptions) {
     missing: 'check',
   })
 
-  // 最初に 1 回検証しておく（Field の validate を、触れる前の送信でも効かせる）
+  // 最初・制御された値の変化・Field の validate の差し替えのたびに検証し直す（表示は触れた後だけ）。
+  // field.onValueChange は validate が変わると作り直される
+  const { onValueChange: evaluate } = field
   useEffect(() => {
     const el = elRef.current
-    if (el) field.onValueChange(el, el.checked)
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [])
+    if (el) evaluate(el, el.checked)
+  }, [evaluate, options.checked])
 
   useFormReset(elRef, (el) => el.form, controlled ? undefined : (el) => setInner(el.checked))
 

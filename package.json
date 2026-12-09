@@ -13,6 +13,7 @@
   ],
   "files": [
     "dist",
+    "skills",
     "README.md",
     "LICENSE"
   ],
@@ -44,7 +45,7 @@
   },
   "scripts": {
     "gen": "node scripts/gen-icons.mjs && node scripts/gen-runtime-vars.mjs",
-    "gen:check": "node scripts/gen-icons.mjs --check && node scripts/gen-runtime-vars.mjs --check",
+    "gen:check": "node scripts/gen-icons.mjs --check && node scripts/gen-runtime-vars.mjs --check && node scripts/gen-skill.ts --check",
     "dev": "vite --config playground/vite.config.ts",
     "build": "npm run gen && vite build && tsc -p tsconfig.build.json",
     "typecheck": "tsc --noEmit",
@@ -53,7 +54,10 @@
     "coverage": "vitest run --coverage",
     "lab": "vite --config theme-lab/vite.config.ts",
     "lab:build": "vite build --config theme-lab/vite.config.ts",
-    "lab:tidy": "node theme-lab/scripts/tidy-theme.ts"
+    "lab:tidy": "node theme-lab/scripts/tidy-theme.ts",
+    "dev:site": "vite --config site/vite.config.ts",
+    "build:site": "vite build --config site/vite.config.ts",
+    "gen:skill": "node scripts/gen-skill.ts"
   },
   "peerDependencies": {
     "react": ">=19",
@@ -70,18 +74,23 @@
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",
     "@testing-library/user-event": "^14.6.14",
+    "@types/markdown-it": "^14.2.0",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
     "@vitest/coverage-v8": "^5.1.2",
     "axe-core": "^4.14.1",
+    "gray-matter": "^4.0.3",
     "jsdom": "^31.0.1",
+    "markdown-it": "^15.0.3",
     "postcss": "^8.5.34",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
+    "shiki": "^4.6.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
+    "typescript5": "npm:typescript@^5.9.3",
     "vite": "^8.4.2",
     "vitest": "^5.1.2",
     "vitest-axe": "^0.1.0"

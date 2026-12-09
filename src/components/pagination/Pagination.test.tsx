@@ -214,3 +214,11 @@ describe('Pagination (axe)', () => {
     expect(await axe(container)).toHaveNoViolations()
   })
 })
+
+describe('Pagination: preventDefault', () => {
+  it('does not move when onPageChange calls preventDefault (uncontrolled)', async () => {
+    render(<Pagination total={50} pageSize={10} defaultPage={1} onPageChange={(_, e) => e.preventDefault()} />)
+    await userEvent.click(screen.getByRole('button', { name: /^2/ }))
+    expect(screen.getByRole('button', { name: /^1/ })).toHaveAttribute('aria-current', 'page')
+  })
+})

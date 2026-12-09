@@ -74,9 +74,12 @@ export function EmptyState({
           {icon}
         </div>
       ) : null}
-      <Heading data-part="heading" className={cx(HEADING, classNames?.heading)}>
-        {heading}
-      </Heading>
+      {/* 見出しが無いときは、空の見出し要素を出さない（読み上げで空の見出しになる） */}
+      {hasContent(heading) ? (
+        <Heading data-part="heading" className={cx(HEADING, classNames?.heading)}>
+          {heading}
+        </Heading>
+      ) : null}
       {hasContent(description) ? (
         <div data-part="description" className={cx(DESCRIPTION, classNames?.description)}>
           {description}

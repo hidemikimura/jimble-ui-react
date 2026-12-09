@@ -98,6 +98,7 @@ export interface TabsProps extends Omit<ComponentPropsWithRef<'div'>, 'defaultVa
   orientation?: TabsOrientation
   /** タブ全体の名前（tablist の aria-label） */
   label?: string
+  /** `TabList` と `TabPanel` */
   children?: ReactNode
 }
 
@@ -239,6 +240,7 @@ export interface TabProps extends Omit<ComponentPropsWithRef<'button'>, 'value' 
   value: string
   /** 選べない（矢印キーでも飛ばす）。フォーカスの順からも外れる */
   disabled?: boolean
+  /** タブの文字 */
   children?: ReactNode
 }
 
@@ -329,6 +331,7 @@ export function Tab({ value, disabled = false, className, children, onClick, onK
 export interface TabPanelProps extends Omit<ComponentPropsWithRef<'div'>, 'value'> {
   /** 対応する Tab の value（必須） */
   value: string
+  /** パネルの中身 */
   children?: ReactNode
 }
 
