@@ -30,7 +30,7 @@ npm の Trusted Publishing（トークン不要の認証）は、**パッケー�
    2. GitHub の `NPM_TOKEN` と、npm のトークンを**削除**する。
    3. 以後は OIDC で認証して公開される（`--provenance` により、由来が npm のページに表示される）。
 
-手元から `npm publish` で初回を公開してもかまいません（`npm login` のあと、`npm publish --access public`。`prepublishOnly` で検査とビルドが走ります）。その場合は provenance が付かないので、2 回目以降は上の CI から公開してください。
+手元から `npm publish` で初回を公開してもかまいません（`npm login` のあと、`npm publish`。`prepublishOnly` で検査とビルドが走ります）。provenance は CI でしか作れないので、`package.json` の `publishConfig` には書かず、CI の `npm publish --provenance` だけで付けています。手元から公開した版には provenance が付かないので、2 回目以降は上の CI から公開してください。
 
 ## 通常のリリース
 
