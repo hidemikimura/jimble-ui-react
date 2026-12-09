@@ -1,0 +1,22 @@
+/* 強制色モード: 背景色が消えるので、選択中の行とチェックボックスを、システムの色の枠で示す（元の tree.host.css） */
+@layer components {
+  @media (forced-colors: active) {
+    [data-jimble='tree'] [role='treeitem']:focus-visible > [data-part='row'],
+    [data-jimble='tree'] [role='treeitem'][data-selected] > [data-part='row'] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+    [data-jimble='tree'] [data-part='checkbox'] {
+      forced-color-adjust: none;
+      background-color: Canvas !important;
+      color: CanvasText !important;
+      outline: 1px solid CanvasText !important;
+    }
+    [data-jimble='tree'] [role='treeitem'][data-checked] > [data-part='row'] > [data-part='checkbox'],
+    [data-jimble='tree'] [role='treeitem'][data-mixed] > [data-part='row'] > [data-part='checkbox'] {
+      background-color: Highlight !important;
+      color: HighlightText !important;
+      outline-color: Highlight !important;
+    }
+  }
+}

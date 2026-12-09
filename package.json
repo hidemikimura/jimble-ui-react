@@ -28,6 +28,10 @@
       "types": "./dist/types/icons/index.d.ts",
       "default": "./dist/icons.js"
     },
+    "./code-editor": {
+      "types": "./dist/types/components/code-editor/index.d.ts",
+      "default": "./dist/code-editor.js"
+    },
     "./locales/*": {
       "types": "./dist/types/locales/*.d.ts",
       "default": "./dist/locales/*.js"
@@ -78,5 +82,15 @@
     "vite": "^8.4.2",
     "vitest": "^5.1.2",
     "vitest-axe": "^0.1.0"
+  },
+  "dependencies": {
+    "@codemirror/autocomplete": "^6.20.4",
+    "@codemirror/commands": "^6.11.2",
+    "@codemirror/lang-html": "^6.4.12",
+    "@codemirror/lang-json": "^6.0.2",
+    "@codemirror/language": "^6.13.1",
+    "@codemirror/state": "^6.7.6",
+    "@codemirror/view": "^6.44.2",
+    "@lezer/highlight": "^1.2.5"
   }
 }

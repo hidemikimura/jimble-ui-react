@@ -1,0 +1,10 @@
+/* 強制色モード: 背景色が消えるので、選んだ行とドラッグの挿入位置を、システムの色の枠で示す（元の dual-listbox.host.css） */
+@layer components {
+  @media (forced-colors: active) {
+    [data-jimble='dual-listbox'] [data-part='option'][data-drop],
+    [data-jimble='dual-listbox'] [data-part='option'][aria-selected='true'] {
+      outline: 2px solid Highlight;
+      outline-offset: -2px;
+    }
+  }
+}

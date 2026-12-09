@@ -1,0 +1,8 @@
+/* 強制色モードでは、背景色が消える。形が分かるよう、点線の枠を描く（!important は Tailwind のクラスで書きにくいので、ここに書く） */
+@layer components {
+  @media (forced-colors: active) {
+    [data-jimble='skeleton'] [data-part='shape'] {
+      outline: 1px dashed GrayText !important;
+    }
+  }
+}

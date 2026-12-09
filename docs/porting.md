@@ -56,6 +56,8 @@ playground/demos/<PascalName>Demo.tsx              遊び場の例（`export con
 - フォーム部品はネイティブの要素（`<input>` など）を使い、`name` で普通のフォーム送信に乗る。
   Field の中では `useFieldControl` で id・`aria-describedby`・`aria-invalid`・`required`・触れた後の検証メッセージを連携する。
   フォーカスを受ける要素と検証する要素が違う部品は、`touch(el, value?)` で「触れた」にする。
+  部品自身の検証メッセージ（形式・アップロード中など）がある部品は、`withOwnValidity(el, message)`（src/internal/own-validity.ts）で包んでから
+  `onValueChange` / `touch` に渡す（Field の validate の結果に上書きされない）。
 - IME: Enter・Esc・先頭文字検索の処理の前に `useIme().isComposing(e)` で除外する。
 - オーバーレイはネイティブ機能に任せる（`<dialog>` の `showModal()`、Popover API）。背面のスクロールは `lockScroll` / `unlockScroll`、
   閉じた後のフォーカスは `getReturnFocusTarget` / `restoreFocus`、モーダルの重なりは `pushModal` / `popModal`。

@@ -31,6 +31,8 @@ export default defineConfig({
       entry: {
         index: resolve(root, 'src/index.ts'),
         icons: resolve(root, 'src/icons/index.ts'),
+        // CodeMirror を使うので、全部入りとは別の入口にする（元の jimble-ui と同じ）
+        'code-editor': resolve(root, 'src/components/code-editor/index.ts'),
         'locales/en': resolve(root, 'src/locales/en.ts'),
         styles: resolve(root, 'src/styles/index.css'),
       },
@@ -39,7 +41,14 @@ export default defineConfig({
     cssCodeSplit: true,
     sourcemap: true,
     rollupOptions: {
-      external: ['react', 'react-dom', 'react/jsx-runtime', 'react-dom/client'],
+      external: [
+        'react',
+        'react-dom',
+        'react/jsx-runtime',
+        'react-dom/client',
+        /^@codemirror\//,
+        /^@lezer\//,
+      ],
       output: {
         preserveModules: false,
         assetFileNames: (info) => (info.names?.[0]?.endsWith('.css') ? 'styles.css' : 'assets/[name][extname]'),

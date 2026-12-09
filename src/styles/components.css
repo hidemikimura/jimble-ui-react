@@ -4,3 +4,8 @@
 @import '../components/switch/switch.css';
 @import '../components/radio-group/radio-group.css';
 @import '../components/drawer/drawer.css';
+@import '../components/progress/progress.css';
+@import '../components/skeleton/skeleton.css';
+@import '../components/color-input/color-input.css';
+@import '../components/dual-listbox/dual-listbox.css';
+@import '../components/tree/tree.css';

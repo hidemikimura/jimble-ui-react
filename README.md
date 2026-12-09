@@ -44,17 +44,23 @@ import { check, trash } from '@hidemikimura/jimble-ui-react/icons'
 
 ## 部品
 
-| 分類         | 部品                                                                             |
-| ------------ | -------------------------------------------------------------------------------- |
-| レイアウト   | AppShell, SidebarNav / NavItem / NavGroup, PageHeader, Stack, Grid, Card          |
-| ナビゲーション | Breadcrumb, Pagination, Tabs, Stepper, DropdownMenu / MenuItem                  |
-| 表示         | Badge, Alert, Banner, EmptyState, DescriptionList, Spinner, Icon, Tooltip, Popover |
-| 操作         | Button                                                                           |
-| フォーム     | Field, Input, Textarea, Select, Checkbox, Switch, RadioGroup / Radio             |
-| データ       | Table                                                                            |
-| オーバーレイ | Dialog, Drawer, Toast（`toast()` + `<Toaster />`）                                |
+| 分類         | 部品                                                                                         |
+| ------------ | -------------------------------------------------------------------------------------------- |
+| レイアウト   | AppShell, SidebarNav / NavItem / NavGroup, PageHeader, Stack, Grid, Card                      |
+| ナビゲーション | Breadcrumb, Pagination, Tabs, Stepper, DropdownMenu / MenuItem, CommandPalette / Command     |
+| 表示         | Badge, Tag / TagGroup, Avatar / AvatarGroup, Alert, Banner, EmptyState, DescriptionList, Spinner, Progress, Skeleton, Icon, Tooltip, Popover |
+| 操作         | Button                                                                                       |
+| フォーム     | Field, Input, Textarea, Select, Combobox, Checkbox, Switch, RadioGroup / Radio, DateInput, ColorInput, FileInput, DualListbox |
+| データ       | Table, Tree / TreeItem, Kanban / KanbanColumn / KanbanCard                                    |
+| オーバーレイ | Dialog, Drawer, Toast（`toast()` + `<Toaster />`）                                            |
+| エディタ     | CodeEditor（別の入口。下記）                                                                 |
 
-まだ移植していない部品: combobox、date-input、color-input、file-input、dual-listbox、tree、tag、avatar、progress、skeleton、kanban、command-palette、code-editor。
+CodeEditor は CodeMirror 6 を使うので、全部入りとは別の入口から読み込みます（使わないアプリに CodeMirror が入らないように）。
+
+```tsx
+import { CodeEditor } from '@hidemikimura/jimble-ui-react/code-editor'
+```
+
 router は移植しません（React のアプリは react-router などを使うため）。SidebarNav・Breadcrumb は `render` / `renderLink` で、任意のルーターのリンク部品を差し込めます。
 
 ## 元の Web Components 版との対応

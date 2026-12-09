@@ -1,0 +1,5 @@
+export { Avatar } from './Avatar'
+export type { AvatarProps, AvatarSize, AvatarShape, AvatarPart } from './Avatar'
+export { AvatarGroup } from './AvatarGroup'
+export type { AvatarGroupProps, AvatarGroupPart } from './AvatarGroup'
+export { initials } from './initials'
